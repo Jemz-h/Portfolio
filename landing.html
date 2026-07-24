@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jeremiah Villaret — WordPress & Shopify Developer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="landing.css">
+</head>
+<body class="boot-hidden">
+
+<!-- ── PIXEL ENTRY OVERLAY (mirrors the scatter-in from index.html) ─────── -->
+<div id="pixel-entry-overlay"></div>
+
+<!-- ── PARALLAX BACKGROUND LAYERS ─────────────────────────────────────────── -->
+<div class="bg-layer bg-layer-1" aria-hidden="true"></div>
+<div class="bg-layer bg-layer-2" aria-hidden="true"></div>
+<div class="bg-layer bg-layer-3" aria-hidden="true"></div>
+
+<!-- ── FLOATING PARTICLES CANVAS ──────────────────────────────────────────── -->
+<canvas id="particleCanvas" aria-hidden="true"></canvas>
+
+<!-- NAV -->
+<nav id="nav">
+  <span class="nav-logo">JEMZ</span>
+  <div class="nav-links">
+    <a href="#about" data-i18n="nav.about">About</a>
+    <a href="#projects" data-i18n="nav.projects">Projects</a>
+    <a href="#skills" data-i18n="nav.skills">Skills</a>
+    <a href="#contact" data-i18n="nav.contact">Contact</a>
+  </div>
+  <div class="lang-switch" id="langSwitch">
+    <button class="lang-current" id="langCurrent" type="button" aria-haspopup="listbox" aria-expanded="false">
+      <span class="lang-flag">🌐</span><span id="langCurrentLabel">EN</span><span class="lang-caret">▼</span>
+    </button>
+    <div class="lang-menu" id="langMenu" role="listbox">
+      <div class="lang-option active" data-lang="en" role="option"><span class="lang-flag">🇺🇸</span>English</div>
+      <div class="lang-option" data-lang="fil" role="option"><span class="lang-flag">🇵🇭</span>Filipino</div>
+      <div class="lang-option" data-lang="ja" role="option"><span class="lang-flag">🇯🇵</span>日本語</div>
+      <div class="lang-option" data-lang="es" role="option"><span class="lang-flag">🇪🇸</span>Español</div>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══════════════ HERO ═══════════════ -->
+<section id="hero">
+  <div class="hero-glow hero-glow-1"></div>
+  <div class="hero-glow hero-glow-2"></div>
+  <div class="hero-glow hero-glow-3"></div>
+  <div class="hero-grid">
+
+    <!-- Left: Character card -->
+    <div class="char-card reveal-card">
+      <div class="card-header">
+        <span class="card-label">Profile</span>
+      </div>
+
+      <div class="avatar-frame">
+        <img src="Villaret_themed_square.png" alt="Developer photo" class="avatar-img">
+        <div class="avatar-corner tl"></div>
+        <div class="avatar-corner tr"></div>
+        <div class="avatar-corner bl"></div>
+        <div class="avatar-corner br"></div>
+      </div>
+
+      <div class="char-name">Jeremiah<br>Villaret</div>
+      <div class="char-title" data-i18n="hero.role">WordPress & Shopify Developer</div>
+
+      <div class="char-stats">
+        <div class="stat-row">
+          <span class="stat-key" data-i18n="hero.class">CLASS</span>
+          <span class="stat-val" data-i18n="hero.classVal">Web & E-Commerce Dev</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-key" data-i18n="hero.exp">EXP</span>
+          <span class="stat-val" data-i18n="hero.expVal">X Years</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-key" data-i18n="hero.base">BASE</span>
+          <span class="stat-val" data-i18n="hero.baseVal">Quezon City, Philippines</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-key" data-i18n="hero.status">STATUS</span>
+          <span class="stat-val status-open" data-i18n="hero.statusVal">● Open to Work</span>
+        </div>
+      </div>
+
+      <div class="card-footer">
+        <a href="mailto:jeremiah.villaret08@gmail.com" class="btn-pixel" style="flex:none; padding-left:32px; padding-right:32px;" data-i18n="hero.contactBtn">CONTACT</a>
+      </div>
+    </div>
+
+    <!-- Right: Hero text -->
+    <div class="hero-text reveal-text">
+      <p class="hero-eyebrow" data-i18n="hero.eyebrow">Hello, world. I'm</p>
+      <h1 class="hero-name">Jeremiah<br>Villaret.</h1>
+      <p class="hero-bio" data-i18n="hero.bio">
+        A web developer specializing in <span style="color:var(--neon);">WordPress</span> and
+        <span style="color:var(--neon);">Shopify</span> builds — from custom themes and plugins to
+        full online stores — plus general full-stack development when a project calls for it.
+        I care about clean code, elegant interfaces, and shipping things that actually work.
+      </p>
+      <div class="hero-cta">
+        <a href="#how" class="btn-pixel btn-big" data-i18n="hero.ctaBtn">SEE HOW I WORK ▶</a>
+      </div>
+
+      <div class="ticker-wrap" id="tickerWrap">
+        <div class="ticker" id="ticker">
+          <span class="ticker-item">WordPress</span>
+          <span class="ticker-sep">·</span>
+          <span class="ticker-item">Shopify</span>
+          <span class="ticker-sep">·</span>
+          <span class="ticker-item">PHP</span>
+          <span class="ticker-sep">·</span>
+          <span class="ticker-item">React</span>
+          <span class="ticker-sep">·</span>
+          <span class="ticker-item">Node.js</span>
+          <span class="ticker-sep">·</span>
+          <span class="ticker-item">JavaScript</span>
+          <span class="ticker-sep">·</span>
+          <span class="ticker-item">MySQL</span>
+          <span class="ticker-sep">·</span>
+          <span class="ticker-item">REST APIs</span>
+          <span class="ticker-sep">·</span>
+          <span class="ticker-item">WordPress</span>
+          <span class="ticker-sep">·</span>
+          <span class="ticker-item">Shopify</span>
+          <span class="ticker-sep">·</span>
+          <span class="ticker-item">PHP</span>
+          <span class="ticker-sep">·</span>
+          <span class="ticker-item">React</span>
+          <span class="ticker-sep">·</span>
+          <span class="ticker-item">Node.js</span>
+          <span class="ticker-sep">·</span>
+          <span class="ticker-item">JavaScript</span>
+          <span class="ticker-sep">·</span>
+          <span class="ticker-item">MySQL</span>
+          <span class="ticker-sep">·</span>
+          <span class="ticker-item">REST APIs</span>
+          <span class="ticker-sep">·</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════ HOW I WORK ═══════════════ -->
+<section id="how">
+  <div class="section-inner">
+    <div class="section-label" data-i18n="how.label">how i work</div>
+    <div class="how-grid">
+
+      <div class="how-step reveal">
+        <span class="how-step-num">01</span>
+        <div class="how-step-title" data-i18n="how.step1Title">Discovery & Scope</div>
+        <p class="how-step-desc" data-i18n="how.step1Desc">We talk through what you need — store, theme, plugin, or custom build — and I scope the work clearly before anything starts.</p>
+      </div>
+
+      <div class="how-step reveal">
+        <span class="how-step-num">02</span>
+        <div class="how-step-title" data-i18n="how.step2Title">Build & Iterate</div>
+        <p class="how-step-desc" data-i18n="how.step2Desc">I build in focused milestones with regular check-ins, so you see progress early and can steer before it's locked in.</p>
+      </div>
+
+      <div class="how-step reveal">
+        <span class="how-step-num">03</span>
+        <div class="how-step-title" data-i18n="how.step3Title">Launch & Support</div>
+        <p class="how-step-desc" data-i18n="how.step3Desc">I test, deploy, and stay on for fixes and tweaks after launch — your site doesn't become someone else's problem.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ PROJECTS ═══════════════ -->
+<section id="projects">
+  <div class="section-inner">
+    <div class="section-label" data-i18n="portfolio.label">projects</div>
+    <div class="projects-grid">
+
+      <a href="https://optica.com.au" target="_blank" rel="noopener" class="project-tile reveal">
+        <div class="project-thumb">
+          <img src="https://s.wordpress.com/mshots/v1/https%3A%2F%2Foptica.com.au%2F?w=900&h=600" alt="Optica website preview" loading="lazy" />
+          <div class="project-thumb-overlay">
+            <span class="project-visit" data-i18n="portfolio.viewSite">VISIT SITE ↗</span>
+          </div>
+        </div>
+        <div class="project-info">
+          <div class="project-title">Optica</div>
+          <div class="project-tag" data-i18n="portfolio.p1Tag">WordPress · B2B Wholesale</div>
+          <p class="project-desc" data-i18n="portfolio.p1Desc">Wholesale storefront for custom-branded and retail-ready eyewear accessories, serving optometry practices across Australia and New Zealand.</p>
+          <p class="project-credit" data-i18n="portfolio.credit">Built on WordPress · Designed by Claude · Shipped by Jeremiah Villaret</p>
+        </div>
+      </a>
+
+      <a href="https://magnifying.com.au" target="_blank" rel="noopener" class="project-tile reveal">
+        <div class="project-thumb">
+          <img src="https://s.wordpress.com/mshots/v1/https%3A%2F%2Fmagnifying.com.au%2F?w=900&h=600" alt="Magnifying.com.au website preview" loading="lazy" />
+          <div class="project-thumb-overlay">
+            <span class="project-visit" data-i18n="portfolio.viewSite">VISIT SITE ↗</span>
+          </div>
+        </div>
+        <div class="project-info">
+          <div class="project-title">Magnifying.com.au</div>
+          <div class="project-tag" data-i18n="portfolio.p2Tag">WordPress · E-Commerce</div>
+          <p class="project-desc" data-i18n="portfolio.p2Desc">WordPress store for magnifiers, microscopes, and low-vision aids, with a catalogue of 250+ products and shop-by-need browsing.</p>
+          <p class="project-credit" data-i18n="portfolio.credit">Built on WordPress · Designed by Claude · Shipped by Jeremiah Villaret</p>
+        </div>
+      </a>
+
+      <a href="https://parakito.com" target="_blank" rel="noopener" class="project-tile reveal">
+        <div class="project-thumb">
+          <img src="https://s.wordpress.com/mshots/v1/https%3A%2F%2Fparakito.com%2F?w=900&h=600" alt="PARA'KITO website preview" loading="lazy" />
+          <div class="project-thumb-overlay">
+            <span class="project-visit" data-i18n="portfolio.viewSite">VISIT SITE ↗</span>
+          </div>
+        </div>
+        <div class="project-info">
+          <div class="project-title">PARA'KITO</div>
+          <div class="project-tag" data-i18n="portfolio.p3Tag">WordPress · DTC</div>
+          <p class="project-desc" data-i18n="portfolio.p3Desc">DTC WordPress storefront for a natural, DEET-free insect repellent brand — wristbands, sprays, and roll-ons made in France.</p>
+          <p class="project-credit" data-i18n="portfolio.credit">Built on WordPress · Designed by Claude · Shipped by Jeremiah Villaret</p>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ TESTIMONIAL ═══════════════
+<section id="testimonial">
+  <div class="section-inner">
+    <div class="testimonial-card reveal">
+      <span class="testimonial-mark">"</span>
+      <p class="testimonial-quote" data-i18n="testimonial.quote">Jeremiah took a messy WooCommerce setup and turned it into something fast and easy to manage. Clear communication the whole way through.</p>
+      <div class="testimonial-name" data-i18n="testimonial.name">Client Name</div>
+      <div class="testimonial-role" data-i18n="testimonial.role">Store Owner</div>
+    </div>
+  </div>
+</section> -->
+
+<!-- ═══════════════ ABOUT ═══════════════ -->
+<section id="about" style="position:relative; overflow:hidden;">
+  <div class="hero-glow hero-glow-4"></div>
+  <div class="section-inner">
+    <div class="section-label" data-i18n="about.label">about</div>
+    <div class="about-grid">
+      <div class="about-text">
+        <p data-i18n="about.p1">
+          I help businesses launch and grow on <strong style="color:var(--text);">WordPress</strong>
+          and <strong style="color:var(--text);">Shopify</strong> — custom themes, plugin builds,
+          store setups, speed and SEO fixes, and migrations between platforms. If it runs on
+          WordPress or Shopify, I can build it, fix it, or make it faster.
+        </p>
+        <p data-i18n="about.p2">
+          Beyond that, I'm a general web developer comfortable across the stack — custom web apps,
+          APIs, and integrations — for projects that need something WordPress or Shopify alone
+          can't cover.
+        </p>
+        <p data-i18n="about.p3">
+          I've worked with startups, agencies, and solo store owners — and I bring the same level
+          of care to each engagement, big or small.
+        </p>
+      </div>
+      <div class="about-achievements">
+        <div class="achieve-label" data-i18n="about.achieveLabel">ACHIEVEMENTS UNLOCKED</div>
+        <div class="achieve-list">
+          <div class="achieve-item">
+            <span class="achieve-icon">🏆</span>
+            <span data-i18n="about.achieve1">Shipped 3 WordPress & Shopify sites</span>
+          </div>
+          <!-- <div class="achieve-item">
+            <span class="achieve-icon">🔥</span>
+            <span data-i18n="about.achieve5">Open source contributor</span>
+          </div> -->
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ SKILLS ═══════════════ -->
+<section id="skills">
+  <div class="section-inner">
+    <div class="section-label" data-i18n="skills.label">skills</div>
+    <div class="skills-grid">
+
+      <div class="skill-category">
+        <div class="skill-cat-title">WordPress</div>
+        <div class="skill-bars">
+          <div class="skill-item"><span>Custom Themes</span><div class="bar"><div class="bar-fill" style="--pct:92%"></div></div></div>
+          <div class="skill-item"><span>Plugin Development</span><div class="bar"><div class="bar-fill" style="--pct:85%"></div></div></div>
+          <div class="skill-item"><span>WooCommerce</span><div class="bar"><div class="bar-fill" style="--pct:88%"></div></div></div>
+          <div class="skill-item"><span>Elementor / ACF</span><div class="bar"><div class="bar-fill" style="--pct:90%"></div></div></div>
+        </div>
+      </div>
+
+      <div class="skill-category">
+        <div class="skill-cat-title" data-i18n="skills.cat2">Shopify & E-Commerce</div>
+        <div class="skill-bars">
+          <div class="skill-item"><span>Liquid Templating</span><div class="bar"><div class="bar-fill" style="--pct:88%"></div></div></div>
+          <div class="skill-item"><span>Custom Theme Dev</span><div class="bar"><div class="bar-fill" style="--pct:85%"></div></div></div>
+          <div class="skill-item"><span>Shopify Apps & APIs</span><div class="bar"><div class="bar-fill" style="--pct:78%"></div></div></div>
+          <div class="skill-item"><span>Store Migrations</span><div class="bar"><div class="bar-fill" style="--pct:82%"></div></div></div>
+        </div>
+      </div>
+
+      <div class="skill-category">
+        <div class="skill-cat-title" data-i18n="skills.cat3">General Web Dev</div>
+        <div class="skill-bars">
+          <div class="skill-item"><span>HTML / CSS / JS</span><div class="bar"><div class="bar-fill" style="--pct:92%"></div></div></div>
+          <div class="skill-item"><span>PHP / MySQL</span><div class="bar"><div class="bar-fill" style="--pct:85%"></div></div></div>
+          <div class="skill-item"><span>React / Node.js</span><div class="bar"><div class="bar-fill" style="--pct:78%"></div></div></div>
+          <div class="skill-item"><span>REST APIs & Integrations</span><div class="bar"><div class="bar-fill" style="--pct:80%"></div></div></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ TIMELINE ═══════════════ -->
+<section id="timeline">
+  <div class="section-inner">
+    <div class="section-label" data-i18n="timeline.label">experience</div>
+    <div class="timeline">
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-year">20XX</div>
+        <div class="tl-body">
+          <div class="tl-role" data-i18n="timeline.role1">Senior WordPress / Shopify Developer</div>
+          <div class="tl-place" data-i18n="timeline.place1">Company Name · Full-time</div>
+          <p class="tl-desc" data-i18n="timeline.desc1">Brief description of your role and what you built or achieved.</p>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-year">20XX</div>
+        <div class="tl-body">
+          <div class="tl-role" data-i18n="timeline.role2">Web Developer</div>
+          <div class="tl-place" data-i18n="timeline.place2">Company Name · Full-time</div>
+          <p class="tl-desc" data-i18n="timeline.desc2">Brief description of your role and what you built or achieved.</p>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-year">20XX</div>
+        <div class="tl-body">
+          <div class="tl-role" data-i18n="timeline.role3">Junior Developer</div>
+          <div class="tl-place" data-i18n="timeline.place3">Company Name · Internship</div>
+          <p class="tl-desc" data-i18n="timeline.desc3">Brief description of your internship and what you learned.</p>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot tl-dot-origin"></div>
+        <div class="tl-year">20XX</div>
+        <div class="tl-body">
+          <div class="tl-role" data-i18n="timeline.role4">B.S. Computer Science</div>
+          <div class="tl-place" data-i18n="timeline.place4">University Name</div>
+          <p class="tl-desc" data-i18n="timeline.desc4">Graduated with honors. Major in [field]. Minor in [field].</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ CONTACT ═══════════════ -->
+<section id="contact" style="position:relative; overflow:hidden;">
+  <div class="hero-glow hero-glow-6"></div>
+  <div class="section-inner contact-inner">
+    <div class="section-label" data-i18n="contact.label">contact</div>
+    <h2 class="contact-heading" data-i18n="contact.heading">Need a WordPress or Shopify site built?</h2>
+    <p class="contact-sub" data-i18n="contact.sub">Open to freelance projects, full-time roles, and general web development work too.</p>
+    <a href="mailto:jeremiah.villaret08@gmail.com" class="contact-email">jeremiah.villaret08@gmail.com</a>
+    <div class="socials">
+      <a href="#" class="social-link" data-i18n="contact.github">GitHub ↗</a>
+      <a href="#" class="social-link" data-i18n="contact.linkedin">LinkedIn ↗</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span data-i18n="footer.built">Built by Jeremiah Villaret · 2026</span>
+  <span class="footer-pixel" data-i18n="footer.pressStart">[ PRESS START ]</span>
+</footer>
+
+<script src="i18n.js"></script>
+<script src="landing.js"></script>
+</body>
+</html>

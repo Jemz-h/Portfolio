@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Loading...</title>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="loader">
+  <div class="loader-inner">
+    <div class="boot-header">
+      <span class="boot-label">Initializing Portfolio</span>
+      <span class="boot-dot" aria-hidden="true"></span>
+    </div>
+
+    <div class="console-frame">
+      <div class="loading-box" id="loadingBox"></div>
+
+      <div id="loadingText">
+        <span class="loading-label">LOADING</span>
+        <span class="loading-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span id="loadingPercent">0%</span>
+      </div>
+
+      <div class="boot-lines">
+        <div class="boot-line" id="bl1"><span class="bl-arrow">►</span> Allocating memory...</div>
+        <div class="boot-line" id="bl2"><span class="bl-arrow">►</span> Loading assets...</div>
+        <div class="boot-line" id="bl3"><span class="bl-arrow">►</span> Compiling experience data...</div>
+        <div class="boot-line" id="bl4"><span class="bl-arrow">►</span> Ready.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

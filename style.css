@@ -1,0 +1,232 @@
+/* ─── RESET & BASE ─── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --blue:      #4f8ef7;
+  --blue-soft: #a8c4ff;
+  --blue-dim:  #1e3a6e;
+  --neon:      #5fd4ff;
+  --neon-glow: rgba(95, 212, 255, 0.55);
+  --bg:        #050d1a;
+  --card:      #0b1628;
+  --border:    #122040;
+  --border2:   #1a2e50;
+  --text:      #eef2ff;
+  --muted:     #7a90b8;
+  --dim:       #2e4470;
+  --glass-border: rgba(95, 212, 255, 0.16);
+  --font-pixel: 'Press Start 2P', monospace;
+  --font-body:  'Inter', sans-serif;
+}
+
+html, body {
+  width: 100%; height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  overflow: hidden;
+}
+
+/* ─── LOADER ─── */
+#loader {
+  width: 100vw; height: 100vh;
+  display: flex; align-items: center; justify-content: center;
+  flex-direction: column;
+  transition: opacity 0.6s ease;
+}
+
+.loader-inner {
+  display: flex; flex-direction: column; align-items: center; gap: 28px;
+  padding: 24px;
+  width: min(720px, 90vw);
+}
+
+.boot-header {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  width: 100%;
+}
+
+.boot-label {
+  font-family: var(--font-pixel);
+  font-size: 9px;
+  color: var(--blue-soft);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.boot-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--neon);
+  box-shadow: 0 0 10px var(--neon-glow);
+  animation: boot-dot-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes boot-dot-pulse {
+  0%, 100% { opacity: 0.4; transform: scale(0.85); }
+  50%      { opacity: 1;   transform: scale(1.1); }
+}
+
+/* ─── CONSOLE FRAME ─── */
+.console-frame {
+  width: 100%;
+  display: flex; flex-direction: column; gap: 22px;
+  background: rgba(5, 13, 26, 0.55);
+  backdrop-filter: blur(18px) saturate(120%);
+  -webkit-backdrop-filter: blur(18px) saturate(120%);
+  border: 1px solid var(--glass-border);
+  border-radius: 2px;
+  padding: 28px 28px 24px;
+  position: relative;
+  box-shadow: 0 8px 48px rgba(0,0,0,0.5), inset 0 1px 0 rgba(95,212,255,0.08);
+}
+
+.console-frame::before,
+.console-frame::after {
+  content: '';
+  position: absolute;
+  width: 16px; height: 16px;
+  border-color: var(--neon);
+  border-style: solid;
+}
+.console-frame::before { top: -1px; left: -1px;  border-width: 2px 0 0 2px; }
+.console-frame::after  { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; }
+
+/* ─── LOADING BAR ─── */
+.loading-box {
+  width: 100%;
+  border: 1px solid var(--border2);
+  border-radius: 1px;
+  padding: 5px;
+  display: grid;
+  grid-template-columns: repeat(20, 1fr);
+  gap: 4px;
+  background: rgba(5, 13, 26, 0.4);
+}
+
+.pixel {
+  height: 30px;
+  background: var(--card);
+  border-radius: 1px;
+  transition: background 0.15s ease, box-shadow 0.15s ease;
+}
+
+.pixel.active {
+  background: linear-gradient(180deg, var(--neon), var(--blue));
+  box-shadow: 0 0 10px var(--neon-glow);
+}
+
+/* ─── LOADING TEXT ─── */
+#loadingText {
+  display: flex; align-items: baseline; gap: 10px;
+  font-family: var(--font-pixel);
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.loading-label { color: var(--muted); }
+
+.loading-dots {
+  display: inline-flex; gap: 3px;
+  flex: 1;
+}
+
+.loading-dots i {
+  width: 3px; height: 3px;
+  background: var(--dim);
+  border-radius: 50%;
+  animation: dots-flicker 1.2s step-start infinite;
+}
+.loading-dots i:nth-child(2) { animation-delay: 0.2s; }
+.loading-dots i:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes dots-flicker {
+  0%, 100% { background: var(--dim); }
+  50%       { background: var(--neon); }
+}
+
+#loadingPercent {
+  color: var(--neon);
+  font-size: 11px;
+  text-shadow: 0 0 12px var(--neon-glow);
+}
+
+/* ─── BOOT LINES ─── */
+.boot-lines {
+  display: flex; flex-direction: column; gap: 11px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(26,46,80,0.7);
+}
+
+.boot-line {
+  font-family: var(--font-pixel);
+  font-size: 8px;
+  color: var(--muted);
+  opacity: 0;
+  transform: translateX(-4px);
+  transition: opacity 0.3s ease, transform 0.3s ease, color 0.3s ease;
+  letter-spacing: 1px;
+  display: flex; align-items: center; gap: 8px;
+}
+
+.bl-arrow {
+  color: var(--dim);
+  transition: color 0.3s ease;
+}
+
+.boot-line.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.boot-line.done {
+  color: var(--blue-soft);
+}
+
+.boot-line.done .bl-arrow {
+  color: var(--neon);
+  text-shadow: 0 0 8px var(--neon-glow);
+}
+
+.boot-line.done:last-child::after {
+  content: '';
+  width: 6px; height: 11px;
+  background: var(--neon);
+  box-shadow: 0 0 8px var(--neon-glow);
+  animation: cursor-blink 1s step-start infinite;
+}
+
+@keyframes cursor-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+/* ─── SCAN LINE OVERLAY ─── */
+/* Mirrors landing.css so the loader and the site it hands off to feel
+   like one continuous experience rather than two different designs. */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0,0,0,0.03) 2px,
+    rgba(0,0,0,0.03) 4px
+  );
+  pointer-events: none;
+  z-index: 9000;
+}
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 480px) {
+  .loading-box { grid-template-columns: repeat(10, 1fr); }
+  .pixel { height: 22px; }
+  .boot-line { font-size: 7px; }
+  .console-frame { padding: 22px 18px 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
